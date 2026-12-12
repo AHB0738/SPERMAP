@@ -1,0 +1,38 @@
+{
+    "project": "SPERMAP",
+    "model_type": "RandomForestClassifier",
+    "pipeline_variable": "rf_final",
+    "n_estimators": 600,
+    "classes": [
+        "Asthenozoospermia",
+        "Azoospermia",
+        "Necrozoospermia",
+        "Normozoospermia",
+        "Oligospermia"
+    ],
+    "input_features": [
+        "Age",
+        "Volume_ml",
+        "Abstinence_days",
+        "Sperm_concentration",
+        "Active_Motile_pct",
+        "Weakly_Motile_pct",
+        "Non_Motile_pct",
+        "Morphology_Normal_pct",
+        "Morphology_Abnormal_pct",
+        "Pus_cells_per_HPF",
+        "Epithelial_cells_per_HPF",
+        "RBC_per_HPF",
+        "Collection_method"
+    ],
+    "hyperparameters": {
+        "max_features": "sqrt",
+        "min_samples_leaf": 2,
+        "max_depth": null,
+        "class_weight": "balanced_subsample",
+        "random_state": 42
+    },
+    "sklearn_version": "1.6.1",
+    "pandas_version": "2.2.3",
+    "numpy_version": "2.4.6"
+}

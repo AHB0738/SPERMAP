@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}SPERMAP | Model{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+<p class="eyebrow">MODEL DOCUMENTATION</p>
+<h1 data-en="Model information"
+data-fr="Informations sur le modèle">
+Model information
+</h1>
+<p>Technical overview of the installed SPERMAP model.</p>
+</section>
+
+<section class="panel">
+
+<h2>Model status</h2>
+
+{% if summary.ready %}
+<span class="status-good">MODEL LOADED</span>
+<p>Random Forest · {{ summary.trees }} trees</p>
+<pre>{{ summary.metadata|pprint }}</pre>
+{% else %}
+<span class="status-warning">MODEL NOT READY</span>
+<p>{{ summary.error }}</p>
+{% endif %}
+
+</section>
+
+<section class="panel">
+
+<h2>Required input variables</h2>
+
+<ol>
+<li>Age</li>
+<li>Volume_ml</li>
+<li>Abstinence_days</li>
+<li>Sperm_concentration</li>
+<li>Active_Motile_pct</li>
+<li>Weakly_Motile_pct</li>
+<li>Non_Motile_pct</li>
+<li>Morphology_Normal_pct</li>
+<li>Morphology_Abnormal_pct</li>
+<li>Pus_cells_per_HPF</li>
+<li>Epithelial_cells_per_HPF</li>
+<li>RBC_per_HPF</li>
+<li>Collection_method</li>
+</ol>
+
+</section>
+
+<section class="panel">
+
+<h2>Output classes</h2>
+
+<ul>
+{% for item in summary.classes %}
+<li>{{ item }}</li>
+{% endfor %}
+</ul>
+
+</section>
+
+<div class="disclaimer">
+<strong>Scientific limitations</strong>
+<p>
+The model predicts dataset-derived labels. It does not independently
+establish a clinical diagnosis. External validation, probability
+calibration and clinical utility assessment are separate requirements.
+</p>
+</div>
+
+{% endblock %}

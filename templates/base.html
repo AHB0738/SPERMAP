@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}SPERMAP{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<header class="navbar">
+
+<a class="brand" href="/">
+<img src="{% static 'img/spermap-logo.svg' %}" alt="SPERMAP">
+<span>SPERMAP<small>SEMEN PROFILE ANALYSIS</small></span>
+</a>
+
+<nav>
+<a href="/" data-en="Overview" data-fr="Accueil">Overview</a>
+<a href="/predict/" data-en="Prediction" data-fr="Prédiction">Prediction</a>
+<a href="/batch/" data-en="CSV analysis" data-fr="Analyse CSV">CSV analysis</a>
+<a href="/model/" data-en="Model" data-fr="Modèle">Model</a>
+</nav>
+
+<button id="languageToggle" class="lang-button">FR</button>
+
+</header>
+
+<main class="container">
+
+{% if messages %}
+{% for message in messages %}
+<div class="notice">{{ message }}</div>
+{% endfor %}
+{% endif %}
+
+{% block content %}{% endblock %}
+
+</main>
+
+<footer>
+SPERMAP · Research software
+<span data-en="Research support tool · Not a clinical diagnosis"
+data-fr="Outil de recherche · Ne constitue pas un diagnostic clinique">
+Research support tool · Not a clinical diagnosis
+</span>
+</footer>
+
+<script src="{% static 'js/app.js' %}"></script>
+
+</body>
+</html>

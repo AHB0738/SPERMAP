@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}SPERMAP | CSV Analysis{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+<p class="eyebrow">BATCH PROCESSING</p>
+<h1 data-en="CSV dataset analysis"
+data-fr="Analyse de données CSV">
+CSV dataset analysis
+</h1>
+
+<p data-en="Upload a CSV file containing the 13 model features."
+data-fr="Importez un fichier CSV contenant les 13 variables du modèle.">
+Upload a CSV file containing the 13 model features.
+</p>
+</section>
+
+{% if not summary.ready %}
+<div class="notice warning">
+The model artifacts are not installed yet.
+</div>
+{% endif %}
+
+<section class="panel">
+
+<form method="post" enctype="multipart/form-data">
+{% csrf_token %}
+
+<div class="upload-area">
+<h3 data-en="Select your CSV file"
+data-fr="Sélectionnez votre fichier CSV">
+Select your CSV file
+</h3>
+
+<input type="file" name="csv_file" accept=".csv" required>
+
+<p>Maximum 10 MB · Maximum 5,000 rows</p>
+</div>
+
+<button class="button primary" type="submit"
+{% if not summary.ready %}disabled{% endif %}>
+Predict and download results
+</button>
+
+</form>
+
+</section>
+
+<section class="panel">
+<h3 data-en="Example CSV file" data-fr="Fichier CSV exemple">
+Example CSV file
+</h3>
+<p>Use the exact feature names required by SPERMAP.</p>
+<a href="/static/examples/spermap_input_example.csv" download>
+Download example CSV
+</a>
+</section>
+
+{% endblock %}

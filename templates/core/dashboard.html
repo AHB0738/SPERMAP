@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}SPERMAP | Dashboard{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+<div>
+
+<p class="eyebrow">
+EXPLAINABLE SEMEN PROFILE CLASSIFICATION
+</p>
+
+<h1 data-en="Intelligent analysis of semen profiles."
+data-fr="Analyse intelligente des profils spermatiques.">
+Intelligent analysis of semen profiles.
+</h1>
+
+<p class="lead"
+data-en="SPERMAP is a research-oriented Random Forest application designed to classify predefined semen profile categories using structured semen-analysis parameters."
+data-fr="SPERMAP est une application de recherche utilisant Random Forest pour classer des catégories prédéfinies de profils spermatiques à partir de paramètres structurés du spermogramme.">
+SPERMAP is a research-oriented Random Forest application designed to classify predefined semen profile categories using structured semen-analysis parameters.
+</p>
+
+<div class="actions">
+<a href="/predict/" class="button primary"
+data-en="Start prediction" data-fr="Commencer">
+Start prediction
+</a>
+
+<a href="/batch/" class="button secondary"
+data-en="CSV analysis" data-fr="Analyse CSV">
+CSV analysis
+</a>
+</div>
+
+</div>
+
+<div class="status-card">
+<span class="status-label">MODEL STATUS</span>
+
+{% if summary.ready %}
+<h2 data-en="Model ready" data-fr="Modèle prêt">Model ready</h2>
+<p>Random Forest · {{ summary.trees }} trees</p>
+{% else %}
+<h2 data-en="Awaiting artifacts" data-fr="Fichiers attendus">Awaiting artifacts</h2>
+<p>{{ summary.error }}</p>
+{% endif %}
+
+</div>
+
+</section>
+
+<section class="section-title">
+<p class="eyebrow">WORKSPACE</p>
+<h2 data-en="Choose your workflow" data-fr="Choisissez votre méthode">
+Choose your workflow
+</h2>
+</section>
+
+<div class="cards">
+
+<a href="/predict/" class="card">
+<span class="number">01</span>
+<h3 data-en="Single prediction" data-fr="Prédiction individuelle">
+Single prediction
+</h3>
+<p data-en="Enter semen-analysis variables and obtain a predicted profile."
+data-fr="Saisissez les paramètres du spermogramme et obtenez un profil prédit.">
+Enter semen-analysis variables and obtain a predicted profile.
+</p>
+</a>
+
+<a href="/batch/" class="card">
+<span class="number">02</span>
+<h3 data-en="Batch analysis" data-fr="Analyse par lot">
+Batch analysis
+</h3>
+<p data-en="Upload a CSV file and download the predictions."
+data-fr="Importez un fichier CSV et téléchargez les prédictions.">
+Upload a CSV file and download the predictions.
+</p>
+</a>
+
+<a href="/model/" class="card">
+<span class="number">03</span>
+<h3 data-en="Model information" data-fr="Informations sur le modèle">
+Model information
+</h3>
+<p data-en="Explore the model configuration, variables and limitations."
+data-fr="Consultez la configuration du modèle, les variables et les limites.">
+Explore the model configuration, variables and limitations.
+</p>
+</a>
+
+</div>
+
+<div class="disclaimer">
+<strong data-en="Scientific disclaimer" data-fr="Avertissement scientifique">
+Scientific disclaimer
+</strong>
+<p data-en="SPERMAP reproduces predefined dataset categories. Its output is not an independent diagnosis of infertility or fertility potential. Predictions depend on the training data and model version."
+data-fr="SPERMAP reproduit des catégories prédéfinies du jeu de données. Le résultat ne constitue pas un diagnostic indépendant d’infertilité ou du potentiel de fertilité. Les prédictions dépendent des données d’entraînement et de la version du modèle.">
+SPERMAP reproduces predefined dataset categories. Its output is not an independent diagnosis of infertility or fertility potential.
+</p>
+</div>
+
+{% endblock %}
